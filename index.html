@@ -634,6 +634,67 @@ html{-webkit-text-size-adjust:100%}
 .ins-table td{text-align:right;padding:7px 4px;border-bottom:1px solid rgba(201,168,76,.1)}
 .ins-table th:first-child,.ins-table td:first-child{text-align:left}
 .ad-btn.primary{background:var(--gold);color:#0E0C05;border-color:var(--gold);font-weight:600}
+/* ============ SHARED POSTS ON THE BOARD (v5) ============ */
+.board-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.board-chip{background:#fff;border:1px solid rgba(201,168,76,.45);border-radius:22px;padding:9px 16px;font-size:15px;color:#4A402C;cursor:pointer;font-family:"DM Sans",sans-serif;-webkit-tap-highlight-color:transparent}
+.board-chip.on{background:var(--navy);border-color:var(--navy);color:var(--gold-light);font-weight:500}
+.dark-mode .board-chip{background:#1F1E18;color:#D4CDB8;border-color:rgba(201,168,76,.3)}.dark-mode .board-chip.on{background:var(--gold);color:#0E0C05;border-color:var(--gold)}
+.prayer-card.is-post{border-left-color:#5A4A8B}
+.prayer-card.is-post.kind-scripture{border-left-color:#7B68AE}
+.prayer-card.is-post.kind-photos{border-left-color:#4A6FA5}
+.badge-kind{background:rgba(90,74,139,.1);color:#43376E;border:1px solid rgba(90,74,139,.3)}
+.dark-mode .badge-kind{color:#C9C0EA;border-color:rgba(201,192,234,.3)}
+.pc-head .card-top-actions{display:flex;gap:4px;align-items:center;margin-left:4px}
+.sc-block{border-left:3px solid #9C8FD0;padding:6px 0 6px 14px;margin:2px 0 10px}
+.sc-verse{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;line-height:1.6;color:#221C3E;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.sc-ref{font-size:14px;font-weight:600;color:#5A4A8B;margin-top:4px;letter-spacing:.02em}
+.sc-ref.big{font-family:"Playfair Display",serif;font-size:19px;margin-top:0}
+.dark-mode .sc-verse{color:#E4DEF7}.dark-mode .sc-ref{color:#B9AEE6}
+.prayer-card.is-post .prayer-card-text{white-space:pre-line}
+.prayer-card.is-post.has-photos .prayer-card-text{-webkit-line-clamp:4;line-clamp:4}
+.post-link{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(74,111,165,.08);border:1px solid rgba(74,111,165,.3);color:#24497A;font-size:15px;text-decoration:none;word-break:break-all}
+.dark-mode .post-link{color:#A9C4E8;background:rgba(169,196,232,.08)}
+.yt-thumb{display:block;position:relative;margin:10px 0 2px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;max-height:260px}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.yt-thumb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.prayer-card-text a,.cp-text a{color:#24497A;text-decoration:underline;word-break:break-all}
+.dark-mode .prayer-card-text a,.dark-mode .cp-text a{color:#A9C4E8}
+.collage{display:grid;gap:4px;margin:10px 0 4px;border-radius:12px;overflow:hidden}
+.collage button{position:relative;border:none;padding:0;margin:0;cursor:zoom-in;background:#E9E2CF;overflow:hidden;min-height:0;-webkit-tap-highlight-color:transparent}
+.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.collage.n1{grid-template-columns:1fr}.collage.n1 button{max-height:360px;aspect-ratio:4/3}
+.collage.n2{grid-template-columns:1fr 1fr;height:210px}
+.collage.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:240px}.collage.n3 button:first-child{grid-row:1 / 3}
+.collage.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:260px}
+.collage .more{position:absolute;inset:0;background:rgba(13,27,42,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;font-family:"DM Sans",sans-serif}
+.cp-body .collage.n1 button{max-height:none}
+.share-btn{border-color:var(--gold)!important;color:#6B4F0A!important;font-weight:600}
+.dark-mode .share-btn{color:var(--gold-light)!important}
+.board-add{flex-wrap:wrap}
+#board-cards .card-grid{grid-auto-rows:auto}
+#share-overlay{background:#0D1B2A}
+@media(max-width:600px){.board-add .icon-btn{flex:1 1 calc(50% - 4px);font-size:14px}.board-add .evening-btn{flex-basis:100%}}
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;z-index:400;background:#000;flex-direction:column;touch-action:pan-y}
+#lightbox.open{display:flex}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#F0D68A;font-size:16px;font-family:"DM Sans",sans-serif}
+.lb-top button,.lb-nav{background:rgba(255,255,255,.1);border:1px solid rgba(240,214,138,.5);color:#F0D68A;border-radius:10px;padding:10px 16px;font-size:16px;cursor:pointer;font-family:"DM Sans",sans-serif}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:14px 18px;background:rgba(0,0,0,.45)}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-cap{color:#EDE6D0;font-size:15px;text-align:center;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+/* Share form */
+.kind-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kind-btn{background:transparent;border:1.5px solid rgba(201,168,76,.4);border-radius:12px;padding:12px 6px;color:#F0D68A;font-size:15px;cursor:pointer;font-family:"DM Sans",sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
+.kind-btn b{font-size:24px;font-weight:400}
+.kind-btn.on{background:var(--gold);border-color:var(--gold);color:#0E0C05;font-weight:600}
+.ph-add{background:transparent;border:1.5px dashed rgba(201,168,76,.6);border-radius:12px;padding:14px;color:#F0D68A;font-size:16px;cursor:pointer;font-family:"DM Sans",sans-serif;width:100%}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.ph-tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#14253A;border:1px solid rgba(201,168,76,.3)}
+.ph-tile img{width:100%;height:100%;object-fit:cover}
+.ph-tile button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:15px;cursor:pointer}
+.vis-kind{font-size:15px;color:#43376E;margin:4px 0 2px}
 /* ========================== END v4 ========================== */
 </style>
 </head>
@@ -657,7 +718,7 @@ html{-webkit-text-size-adjust:100%}
     <button class="arrow-btn" id="btn-next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
   <div id="tab-bar">
-    <button class="tab-btn" id="tab-board" onclick="goTo(1)" aria-label="Prayer Board">
+    <button class="tab-btn" id="tab-board" onclick="goTo(1)" aria-label="The Board">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       <span>Board</span>
     </button>
@@ -979,6 +1040,39 @@ html{-webkit-text-size-adjust:100%}
     <div class="overlay-status" id="ts-status"></div>
   </div>
 </div>
+<!-- SHARE SOMETHING -->
+<div class="overlay" id="share-overlay">
+  <div class="overlay-header"><div class="overlay-title" id="sh-title">Share with the brothers</div><button class="overlay-close" onclick="closeShare()">Cancel</button></div>
+  <div class="overlay-body">
+    <div><label class="form-label">What are you sharing?</label>
+      <div class="kind-row">
+        <button type="button" class="kind-btn" data-kind="photos" onclick="setShareKind('photos')"><b>&#128247;</b>Photos</button>
+        <button type="button" class="kind-btn" data-kind="scripture" onclick="setShareKind('scripture')"><b>&#128214;</b>Scripture</button>
+        <button type="button" class="kind-btn" data-kind="share" onclick="setShareKind('share')"><b>&#128172;</b>Something else</button>
+      </div></div>
+    <div id="sh-sc" style="display:none">
+      <label class="form-label">Scripture reference</label><input class="form-input" id="sh-ref" placeholder="Proverbs 27:17 (NLT)" />
+      <label class="form-label" style="margin-top:12px">The verse <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea class="form-textarea" id="sh-verse" rows="4" style="min-height:96px" placeholder="Type or paste the verse here"></textarea>
+    </div>
+    <div><label class="form-label" id="sh-body-label">Say something about them</label><textarea class="form-textarea" id="sh-body" rows="5" style="min-height:120px"></textarea></div>
+    <div id="sh-link-wrap"><label class="form-label">Link <span style="text-transform:none;letter-spacing:0">(optional &mdash; a video, article or song)</span></label><input class="form-input" id="sh-link" type="url" inputmode="url" autocapitalize="none" autocorrect="off" placeholder="https://" /></div>
+    <div><label class="form-label" id="sh-ph-label">Photos</label>
+      <input type="file" id="sh-files" accept="image/*" multiple style="display:none" onchange="addSharePhotos(this.files);this.value=''" />
+      <button type="button" class="ph-add" id="sh-ph-btn" onclick="document.getElementById('sh-files').click()">&#43; Add photos</button>
+      <div class="form-hint" id="sh-ph-hint">Up to 10 photos in one post.</div>
+      <div class="ph-grid" id="sh-ph-grid"></div></div>
+    <button class="overlay-save" id="sh-save" onclick="saveShare()">Share it</button>
+    <div class="overlay-status" id="sh-status"></div>
+  </div>
+</div>
+
+<!-- PHOTO VIEWER -->
+<div id="lightbox" role="dialog" aria-label="Photo viewer">
+  <div class="lb-top"><span id="lb-count"></span><button onclick="closeLightbox()" aria-label="Close photos">Close &#x2715;</button></div>
+  <div class="lb-stage" id="lb-stage"><button class="lb-nav lb-prev" id="lb-prev" onclick="lbStep(-1)" aria-label="Previous photo">&#8249;</button><img id="lb-img" alt="" /><button class="lb-nav lb-next" id="lb-next" onclick="lbStep(1)" aria-label="Next photo">&#8250;</button></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
 <!-- COMMENTS PANEL -->
 <div id="cp-overlay" class="cp-overlay" onclick="if(event.target===this)closeComments()">
   <div class="cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cp-name">
@@ -1322,14 +1416,19 @@ async function init(){
       dbFetch("gathering_settings?select=*&limit=1"),
       dbFetch("gathering_overrides?select=*&scheduled_date=gte."+gatherWindowStart()),
       dbFetch("testimonies?select=*&order=created_at.desc"),
-      dbFetch("announcement?select=*&limit=1")
+      dbFetch("announcement?select=*&limit=1"),
+      dbFetch("board_posts?select=*&order=created_at.desc").catch(function(){return null;}),
+      dbFetch("post_comments?select=*&order=created_at.asc").catch(function(){return null;}),
+      dbFetch("post_prays?select=*&order=created_at.asc").catch(function(){return null;})
     ]);
     applyGathering(results[6],results[7]);
     testimonies=results[8]||[];ANNOUNCE=(results[9]||[])[0]||null;
     if(!results[0]||!results[0].length){showErr("No data found.");return;}
     applyData(results[0],results[1],results[2],results[3],results[4],results[5]);
     cacheData(results[0],results[1],results[2],results[3],results[4],results[5]);
-    try{var cc=getCachedData();if(cc){cc.gs=results[6];cc.go=results[7];cc.ts=results[8];cc.an=results[9];localStorage.setItem('km_cache',JSON.stringify(cc));}}catch(x){}
+    applyPosts(results[10],results[11],results[12]);
+    try{var cc=getCachedData();if(cc){cc.gs=results[6];cc.go=results[7];cc.ts=results[8];cc.an=results[9];cc.bp=results[10];cc.bc=results[11];cc.bpp=results[12];localStorage.setItem('km_cache',JSON.stringify(cc));}}catch(x){}
+    await signPostPhotos(boardPosts).catch(function(){});
     startUI();
   }catch(e){
     console.error("Load error:",e);
@@ -1338,6 +1437,7 @@ async function init(){
     if(cached&&cached.men&&cached.men.length&&session&&cached.user_id===session.user_id){
       applyData(cached.men,cached.weekly,cached.prayers,cached.comments,cached.birthdays,cached.prays);
       applyGathering(cached.gs,cached.go);testimonies=cached.ts||[];ANNOUNCE=(cached.an||[])[0]||null;
+      applyPosts(cached.bp,cached.bc,cached.bpp);
       startUI();
       document.getElementById("offline-bar").classList.add("show");
     } else {
@@ -1347,11 +1447,12 @@ async function init(){
 }
 
 // VISITOR VIEW — initials, dates and counts only. The database never sends a visitor the prayer text.
-var visitorRows=[];
+var visitorRows=[],visitorPosts=[];
 async function initVisitor(){
   document.body.classList.add("visitor-mode");
   try{
-    var r=await Promise.all([dbFetch("weekly?select=*&limit=1"),rpc("visitor_board"),dbFetch("gathering_settings?select=*&limit=1"),dbFetch("gathering_overrides?select=*&scheduled_date=gte."+gatherWindowStart())]);
+    var r=await Promise.all([dbFetch("weekly?select=*&limit=1"),rpc("visitor_board"),dbFetch("gathering_settings?select=*&limit=1"),dbFetch("gathering_overrides?select=*&scheduled_date=gte."+gatherWindowStart()),rpc("visitor_posts").catch(function(){return[];})]);
+    visitorPosts=r[4]||[];
     applyData([],r[0],[],[],[],[]);
     applyGathering(r[2],r[3]);
     visitorRows=r[1]||[];
@@ -1383,8 +1484,10 @@ function visitorCardHTML(r){
 function buildVisitorBoardSlide(){
   var div=document.createElement("div");div.className="slide";
   var active=visitorRows.filter(function(r){return!r.answered;});
-  var cards=active.length?'<div class="card-grid">'+active.map(visitorCardHTML).join("")+'</div>':'<div class="empty-state"><div class="empty-state-icon">&#128591;</div>No active prayers right now.</div>';
-  div.innerHTML='<div class="slide-inner"><div class="person-header"><div><div class="person-name" style="font-size:18px">Prayer Board</div><div class="person-name-sub">'+active.length+' active request'+(active.length===1?'':'s')+' &mdash; brothers are shown by initials only</div></div></div>'+cards+'</div>';
+  var items=active.map(function(r){return{t:r.created_at,h:visitorCardHTML(r)};}).concat(visitorPosts.map(function(r){return{t:r.created_at,h:visitorPostCardHTML(r)};}));
+  items.sort(function(a,b){return a.t<b.t?1:-1;});
+  var cards=items.length?'<div class="card-grid">'+items.map(function(x){return x.h;}).join("")+'</div>':'<div class="empty-state"><div class="empty-state-icon">&#128591;</div>No active prayers right now.</div>';
+  div.innerHTML='<div class="slide-inner"><div class="person-header"><div><div class="person-name" style="font-size:18px">The Board</div><div class="person-name-sub">'+active.length+' active request'+(active.length===1?'':'s')+(visitorPosts.length?' and '+visitorPosts.length+' shared post'+(visitorPosts.length===1?'':'s'):'')+' &mdash; brothers are shown by initials only</div></div></div>'+cards+'</div>';
   return div;
 }
 function buildVisitorTestimonySlide(){
@@ -1424,7 +1527,7 @@ function buildCoverSlide(){
   div.innerHTML='<div class="landing">'+
     '<div class="hero"><img src="'+LOGO_SRC+'" class="hero-bg" alt="" aria-hidden="true" /><img src="'+LOGO_SRC+'" class="hero-img" alt="Kingdom Men &mdash; Be strong. Be faithful. Be a Kingdom man." /></div>'+
     '<div class="landing-body">'+gatheringCardHTML()+weeklyContentHTML()+
-    '<button class="enter-btn" onclick="goTo(1)">'+(isVisitor?'See the Prayer Board':'Enter the Prayer Board')+' <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
+    '<button class="enter-btn" onclick="goTo(1)">'+(isVisitor?'See the Board':'Enter the Board')+' <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
     '<div class="enter-hint">'+(isVisitor?'See how the brothers stand together in prayer':'See what your brothers are praying for this week')+'</div>'+
 
     '</div></div>';
@@ -1460,29 +1563,42 @@ function announcementHTML(){
   return'<div class="announce"><div class="announce-label">&#128226; From Jeffery</div><div class="announce-text">'+esc(ANNOUNCE.message)+'</div></div>';
 }
 
+function boardSec(type,inner){return'<div class="board-sec" data-type="'+type+'">'+inner+'</div>';}
 function buildBoardSlide(){
   var div=document.createElement("div");div.className="slide";div.id="week-summary-slide";
   var all=[];Object.keys(prayers).forEach(function(k){all=all.concat(prayers[k]||[]);});
-  // Shared board: highlighted prayers keep their normal place (no brother's prayer ranks above another's);
+  // Shared board: highlighted prayers and posts keep their normal place (no brother's post ranks above another's);
   // they're only marked with a gold border. Highlights reorder only a brother's own page.
   var active=all.filter(function(p){return!p.answered;});
-  var g={pinned:active.filter(isPinnedP).sort(function(a,b){return new Date(a.prayer_date)-new Date(b.prayer_date);}),
-         older:active.filter(isOlderP).sort(byNewest)};
-  g.current=active.filter(function(p){return!isPinnedP(p)&&!isOlderP(p);}).sort(byNewest);
+  var pinned=active.filter(isPinnedP).sort(function(a,b){return new Date(a.prayer_date)-new Date(b.prayer_date);});
+  var older=active.filter(isOlderP).sort(byNewest);
+  var current=active.filter(function(p){return!isPinnedP(p)&&!isOlderP(p);});
+  var recentPosts=boardPosts.filter(function(b){return!isEarlierPost(b);});
+  var earlierPosts=boardPosts.filter(isEarlierPost).sort(byNewest);
+  var latest=current.map(function(p){return{t:p.created_at,h:summaryCardHTML(p)};}).concat(recentPosts.map(function(b){return{t:b.created_at,h:postCardHTML(b)};}));
+  latest.sort(function(a,b){return new Date(b.t)-new Date(a.t);});
   var cards=announcementHTML();
   var bdays=getBirthdayMen();
-  if(bdays.length){cards+='<div class="prayer-cat-label" style="margin-bottom:10px">&#127874; Birthdays</div>';bdays.forEach(function(b){cards+=birthdayCardHTML(b);});}
-  if(g.pinned.length)cards+=sectionHTML('&#128204; Date-specific',g.pinned.map(function(p){return summaryCardHTML(p);}).join(""));
-  if(g.current.length)cards+=sectionHTML('All current prayers',g.current.map(function(p){return summaryCardHTML(p);}).join(""));
-  if(g.older.length){
-    cards+='<button class="answered-section-toggle" onclick="toggleSection(\'board-older\')">&#128339; '+g.older.length+' older request'+(g.older.length!==1?'s':'')+' &mdash; not updated in 6+ weeks</button>'+
-      '<div class="answered-list" id="board-older"><div class="card-grid">'+g.older.map(function(p){return summaryCardHTML(p);}).join("")+'</div></div>';
+  if(bdays.length)cards+=boardSec("prayers",'<div class="prayer-cat-label" style="margin-bottom:10px">&#127874; Birthdays</div>'+bdays.map(birthdayCardHTML).join(""));
+  if(pinned.length)cards+=boardSec("prayers",sectionHTML('&#128204; Date-specific',pinned.map(function(p){return summaryCardHTML(p);}).join("")));
+  if(latest.length)cards+=boardSec("mixed",sectionHTML('Latest &mdash; newest first',latest.map(function(x){return x.h;}).join("")));
+  if(older.length){
+    cards+=boardSec("prayers",'<button class="answered-section-toggle" onclick="toggleSection(\'board-older\')">&#128339; '+older.length+' older request'+(older.length!==1?'s':'')+' &mdash; not updated in 6+ weeks</button>'+
+      '<div class="answered-list" id="board-older"><div class="card-grid">'+older.map(function(p){return summaryCardHTML(p);}).join("")+'</div></div>');
   }
-  if(!g.pinned.length&&!g.current.length&&!g.older.length&&!bdays.length)cards+='<div class="empty-state"><div class="empty-state-icon">&#128591;</div>No active prayers yet.</div>';
-  div.innerHTML='<div class="slide-inner"><div class="person-header"><div><div class="person-name" style="font-size:20px">Prayer Board</div><div class="person-name-sub">Date-specific prayers first, then newest &mdash; &#9733; marks a brother&rsquo;s highlighted prayers</div></div>'+
-    '<div class="header-btns board-add">'+(myName?'<button class="icon-btn" onclick="openAddPrayer(\''+jsq(myName)+'\')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg> Add my prayer</button>':'')+
+  if(earlierPosts.length){
+    cards+=boardSec("shared",'<button class="answered-section-toggle" style="margin-top:10px" onclick="toggleSection(\'board-earlier\')">&#128444; '+earlierPosts.length+' earlier share'+(earlierPosts.length!==1?'s':'')+' &mdash; more than 3 weeks old</button>'+
+      '<div class="answered-list" id="board-earlier"><div class="card-grid">'+earlierPosts.map(postCardHTML).join("")+'</div></div>');
+  }
+  if(!pinned.length&&!latest.length&&!older.length&&!earlierPosts.length&&!bdays.length)cards+='<div class="empty-state"><div class="empty-state-icon">&#128591;</div>Nothing on the board yet.</div>';
+  var chips=[["all","All"],["prayers","Prayers &amp; praise"],["shared","Shared"]].map(function(c){return'<button class="board-chip'+(boardFilter===c[0]?' on':'')+'" data-f="'+c[0]+'" onclick="setBoardFilter(\''+c[0]+'\')">'+c[1]+'</button>';}).join("");
+  div.innerHTML='<div class="slide-inner"><div class="person-header"><div><div class="person-name" style="font-size:20px">The Board</div><div class="person-name-sub">Prayers, praise and what the brothers are sharing &mdash; &#9733; marks a highlight</div></div>'+
+    '<div class="header-btns board-add">'+(myName?'<button class="icon-btn share-btn" onclick="openAddPrayer(\''+jsq(myName)+'\')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg> Prayer or praise</button>'+
+    '<button class="icon-btn share-btn" onclick="openShare()">&#128247; Share something</button>':'')+
     '<button class="icon-btn evening-btn" onclick="openEvening()">&#128367; Prayer Evening</button></div></div>'+
-    '<div class="search-wrap"><span class="search-icon">&#128269;</span><input class="search-input" id="board-search" type="text" aria-label="Search prayers" placeholder="Search prayers, names, categories..." oninput="filterBoard(this.value)" /><button class="search-clear" id="search-clear-btn" onclick="clearSearch()">&#x2715;</button></div><div id="board-cards">'+cards+'</div></div>';
+    '<div class="search-wrap"><span class="search-icon">&#128269;</span><input class="search-input" id="board-search" type="text" aria-label="Search the board" placeholder="Search prayers, posts, names..." oninput="filterBoard(this.value)" /><button class="search-clear" id="search-clear-btn" onclick="clearSearch()">&#x2715;</button></div>'+
+    '<div class="board-chips" role="group" aria-label="Show">'+chips+'</div><div id="board-cards">'+cards+'</div></div>';
+  setTimeout(function(){applyBoardView();},0);
   return div;
 }
 
@@ -1803,7 +1919,7 @@ async function deleteTestimony(id){
 // DOTS & NAV
 function buildDots(){var bar=document.getElementById("dots-bar");bar.innerHTML="";for(var i=0;i<totalSlides;i++){var d=document.createElement("div");d.className="dot";(function(idx){d.addEventListener("click",function(){goTo(idx);});})(i);bar.appendChild(d);}}
 function updateDots(){document.querySelectorAll(".dot").forEach(function(d,i){d.classList.toggle("active",i===currentSlide);});}
-function buildQuicknav(){var sel=document.getElementById("quicknav");sel.innerHTML='<option value="">Jump to&hellip;</option><option value="0">&#127968; Welcome &mdash; This Week</option><option value="1">&#128203; Prayer Board</option><option value="2">&#10024; God Is Faithful</option>';men.forEach(function(man,i){var opt=document.createElement("option");opt.value=MAN_OFFSET+i;opt.textContent=man.name;sel.appendChild(opt);});if(myName){var evo=document.createElement("option");evo.value="__evening__";evo.textContent="\u{1F56F} Prayer Evening view";sel.appendChild(evo);}if(isVisitor){sel.innerHTML='<option value="">Jump to&hellip;</option><option value="0">&#127968; Welcome &mdash; This Week</option><option value="1">&#128203; Prayer Board</option><option value="2">&#10024; God Is Faithful</option>';}
+function buildQuicknav(){var sel=document.getElementById("quicknav");sel.innerHTML='<option value="">Jump to&hellip;</option><option value="0">&#127968; Welcome &mdash; This Week</option><option value="1">&#128203; The Board</option><option value="2">&#10024; God Is Faithful</option>';men.forEach(function(man,i){var opt=document.createElement("option");opt.value=MAN_OFFSET+i;opt.textContent=man.name;sel.appendChild(opt);});if(myName){var evo=document.createElement("option");evo.value="__evening__";evo.textContent="\u{1F56F} Prayer Evening view";sel.appendChild(evo);}if(isVisitor){sel.innerHTML='<option value="">Jump to&hellip;</option><option value="0">&#127968; Welcome &mdash; This Week</option><option value="1">&#128203; The Board</option><option value="2">&#10024; God Is Faithful</option>';}
   var dm=document.createElement("option");dm.value="__darkmode__";dm.textContent=document.body.classList.contains("dark-mode")?"\u2600 Switch to Light Mode":"\u{1F319} Switch to Dark Mode";sel.appendChild(dm);
   var so=document.createElement("option");so.value="__signout__";so.textContent="\u21AA Sign out"+(myName?" ("+myName+")":isVisitor?" (visitor)":"");sel.appendChild(so);}
 function goTo(idx,animate){
@@ -1818,7 +1934,7 @@ function goTo(idx,animate){
   updateDots();
   document.getElementById("btn-prev").disabled=idx===0;
   document.getElementById("btn-next").disabled=idx===totalSlides-1;
-  var labels=["","Prayer Board","God Is Faithful"];
+  var labels=["","The Board","God Is Faithful"];
   document.getElementById("slide-counter").textContent=idx<MAN_OFFSET?(labels[idx]||""):(idx-MAN_OFFSET+1)+" / "+men.length;
   document.getElementById("quicknav-wrap").style.display=idx>=1?"block":"none";
   document.getElementById("nav-arrows").className=idx===0?"dark":"light";
@@ -2164,7 +2280,10 @@ async function saveProfile(){
         dbFetch("comments?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})}),
         dbFetch("prayer_prays?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})}),
         dbFetch("birthday_wishes?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})}),
-        dbFetch("birthday_wishes?from_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({from_name:newName})})
+        dbFetch("birthday_wishes?from_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({from_name:newName})}),
+        dbFetch("board_posts?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})}),
+        dbFetch("post_comments?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})}),
+        dbFetch("post_prays?man_name=eq."+enc,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({man_name:newName})})
       ]);
       applyRenameLocally(oldName,newName);
       showSave("&#10003; Renamed to "+esc(newName));
@@ -2426,12 +2545,25 @@ function renderAdmin(){
 async function adminLoadActivity(){
   var box=document.getElementById("ad-activity");box.innerHTML='<div class="form-hint">Loading…</div>';
   try{
-    var r=await Promise.all([dbFetch("prayers?select=*&order=created_at.desc&limit=25"),dbFetch("comments?select=*&order=created_at.desc&limit=25")]);
-    var items=(r[0]||[]).map(function(p){return{k:"p",t:p.created_at,x:p};}).concat((r[1]||[]).map(function(c){return{k:"c",t:c.created_at,x:c};}));
+    var r=await Promise.all([dbFetch("prayers?select=*&order=created_at.desc&limit=25"),dbFetch("comments?select=*&order=created_at.desc&limit=25"),dbFetch("board_posts?select=*&order=created_at.desc&limit=25"),dbFetch("post_comments?select=*&order=created_at.desc&limit=25")]);
+    var items=(r[0]||[]).map(function(p){return{k:"p",t:p.created_at,x:p};}).concat((r[1]||[]).map(function(c){return{k:"c",t:c.created_at,x:c};}))
+      .concat((r[2]||[]).map(function(b){return{k:"b",t:b.created_at,x:b};})).concat((r[3]||[]).map(function(c){return{k:"bc",t:c.created_at,x:c};}));
     items.sort(function(a,b){return a.t<b.t?1:-1;});
     var h="";
     items.slice(0,30).forEach(function(it){
       var x=it.x;
+      if(it.k==="b"){
+        var np=(x.photos||[]).length;
+        h+='<div class="ad-row" style="align-items:flex-start"><div class="ad-name">'+POST_KINDS[x.kind].icon+' '+esc(x.man_name)+'<span class="ad-badge">'+POST_KINDS[x.kind].label+'</span>'+(np?'<span class="ad-badge">'+np+' photo'+(np===1?'':'s')+'</span>':'')+
+          '<small>Shared post &middot; '+esc(shortDate(x.created_at))+'</small><div class="ad-act-text">'+esc([x.scripture_ref,x.body,x.link_url].filter(Boolean).join(" \u2014 "))+'</div></div>'+
+          '<div class="ad-btns"><button class="ad-btn" onclick="closeAdmin();goTo(1);setTimeout(function(){showPost('+x.id+')},350)">View</button><button class="ad-btn danger" onclick="deletePost('+x.id+')">Delete</button></div></div>';
+        return;
+      }
+      if(it.k==="bc"){
+        h+='<div class="ad-row" style="align-items:flex-start"><div class="ad-name">&#x1F4AC; '+esc(x.man_name)+'<small>Comment on a shared post &middot; '+esc(shortDate(x.created_at))+'</small><div class="ad-act-text">'+esc(x.comment_text)+'</div></div>'+
+          '<div class="ad-btns"><button class="ad-btn danger" onclick="deletePostComment('+x.id+','+x.post_id+')">Delete</button></div></div>';
+        return;
+      }
       if(it.k==="p"){
         h+='<div class="ad-row" style="align-items:flex-start"><div class="ad-name">&#128591; '+esc(x.man_name)+'<span class="ad-badge">'+esc(x.category)+'</span>'+(x.answered?'<span class="ad-badge ok">Answered</span>':'')+
           '<small>Prayer &middot; '+esc(shortDate(x.created_at))+'</small><div class="ad-act-text">'+esc(x.prayer_text)+'</div></div>'+
@@ -2560,6 +2692,9 @@ function applyRenameLocally(oldName,newName){
   Object.keys(comments).forEach(function(k){(comments[k]||[]).forEach(function(c){if(c.man_name===oldName)c.man_name=newName;});});
   Object.keys(prayerPrays).forEach(function(k){prayerPrays[k]=(prayerPrays[k]||[]).map(function(n){return n===oldName?newName:n;});});
   birthdayWishes.forEach(function(w){if(w.man_name===oldName)w.man_name=newName;if(w.from_name===oldName)w.from_name=newName;});
+  boardPosts.forEach(function(b){if(b.man_name===oldName)b.man_name=newName;});
+  Object.keys(postComments).forEach(function(k){(postComments[k]||[]).forEach(function(c){if(c.man_name===oldName)c.man_name=newName;});});
+  Object.keys(postPrays).forEach(function(k){postPrays[k]=(postPrays[k]||[]).map(function(n){return n===oldName?newName:n;});});
   if(myName===oldName)myName=newName;
   men.sort(function(a,b){return a.name.localeCompare(b.name);});
   var keep=currentSlide<MAN_OFFSET?currentSlide:null;
@@ -2595,14 +2730,41 @@ async function saveWeeklyEdit(){
 }
 
 // SEARCH
+var boardFilter="all";
+function setBoardFilter(f){
+  boardFilter=f;
+  document.querySelectorAll(".board-chip").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-f")===f);});
+  applyBoardView();
+}
 function filterBoard(query){
   var clearBtn=document.getElementById("search-clear-btn");if(clearBtn)clearBtn.style.display=query?"block":"none";
-  var cards=document.querySelectorAll("#board-cards .prayer-card");var q=query.toLowerCase().trim();var visible=0;
-  cards.forEach(function(card){var show=!q||card.textContent.toLowerCase().indexOf(q)!==-1;card.style.display=show?"":"none";if(show)visible++;});
-  document.querySelectorAll("#board-cards .prayer-cat-label").forEach(function(l){l.style.display=q?"none":"";});
-  var ol=document.getElementById("board-older");if(ol&&q)ol.classList.add("open");
+  applyBoardView();
+}
+function applyBoardView(){
+  var box=document.getElementById("board-cards");if(!box)return;
+  var inp=document.getElementById("board-search");var query=inp?inp.value:"";var q=query.toLowerCase().trim();var visible=0;
+  box.querySelectorAll(".prayer-card").forEach(function(card){
+    var isPost=card.classList.contains("is-post");
+    var typeOk=boardFilter==="all"||(boardFilter==="shared"?isPost:!isPost);
+    var show=typeOk&&(!q||card.textContent.toLowerCase().indexOf(q)!==-1);
+    card.style.display=show?"":"none";if(show)visible++;
+  });
+  box.querySelectorAll(".board-sec").forEach(function(sec){
+    var t=sec.getAttribute("data-type");
+    var hideType=(boardFilter==="shared"&&t==="prayers")||(boardFilter==="prayers"&&t==="shared");
+    var anyCard=!!Array.prototype.some.call(sec.querySelectorAll(".prayer-card"),function(c){return c.style.display!=="none";});
+    var isBirthday=!sec.querySelector(".card-grid");
+    sec.style.display=hideType||(!isBirthday&&!anyCard&&q)||(!isBirthday&&!anyCard&&t==="mixed")?"none":"";
+    if(isBirthday&&q)sec.style.display="none";
+  });
+  box.querySelectorAll(".prayer-cat-label").forEach(function(l){l.style.display=q?"none":"";});
+  if(q){["board-older","board-earlier"].forEach(function(id){var ol=document.getElementById(id);if(ol)ol.classList.add("open");});}
   var se=document.getElementById("board-search-empty");if(se)se.remove();
-  if(visible===0&&q){var ed=document.createElement("div");ed.className="empty-state";ed.id="board-search-empty";ed.innerHTML='<div class="empty-state-icon">&#128269;</div>No prayers match &ldquo;'+esc(query)+'&rdquo;';document.getElementById("board-cards").appendChild(ed);}
+  if(visible===0&&(q||boardFilter!=="all")){
+    var ed=document.createElement("div");ed.className="empty-state";ed.id="board-search-empty";
+    ed.innerHTML=q?'<div class="empty-state-icon">&#128269;</div>Nothing matches &ldquo;'+esc(query)+'&rdquo;':boardFilter==="shared"?'<div class="empty-state-icon">&#128247;</div>Nothing shared yet.'+(myName?'<br>Tap <b>Share something</b> to post photos, a scripture or anything that blessed you.':''):'<div class="empty-state-icon">&#128591;</div>No active prayers right now.';
+    box.appendChild(ed);
+  }
 }
 function clearSearch(){var inp=document.getElementById("board-search");if(inp){inp.value="";filterBoard("");inp.focus();}}
 
@@ -2685,6 +2847,376 @@ async function saveAddBrother(){
   }catch(e){status.textContent="Error: "+e.message;btn.disabled=false;}
 }
 
+// ===== SHARED POSTS (photos, scripture, anything else) =====
+// Kept apart from prayers: they never appear on a brother's own page, in Prayer Evening or in "Answered".
+var boardPosts=[],postComments={},postPrays={},photoUrls={};
+var POST_KINDS={photos:{label:"Photos",icon:"&#128247;"},scripture:{label:"Scripture",icon:"&#128214;"},share:{label:"Shared",icon:"&#128172;"}};
+var EARLIER_DAYS=21; // shares older than 3 weeks move to "Earlier shares" (highlighted ones never do)
+var MAX_PHOTOS=10,MAX_POST_HL=3,PHOTO_BUCKET="board-photos";
+
+function applyPosts(posts,cms,prays){
+  boardPosts=(posts||[]).map(normPost);
+  postComments={};(cms||[]).forEach(function(c){(postComments[c.post_id]=postComments[c.post_id]||[]).push(c);});
+  postPrays={};(prays||[]).forEach(function(x){(postPrays[x.post_id]=postPrays[x.post_id]||[]).push(x.man_name);});
+}
+function normPost(b){if(!Array.isArray(b.photos))b.photos=[];return b;}
+function findPost(id){return boardPosts.find(function(b){return b.id===id;})||null;}
+function isEarlierPost(b){return !b.highlighted&&(Date.now()-Date.parse(b.created_at))>EARLIER_DAYS*86400000;}
+function hasPrayedPost(id){return !!myName&&(postPrays[id]||[]).indexOf(myName)!==-1;}
+function shortStamp(ts){return ts?formatDate(String(ts).slice(0,10)):"";}
+
+// Text with web links made clickable (escaped first, so nothing a brother types can run as code)
+function linkify(text){
+  return esc(text).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/gi,function(u){return'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>';});
+}
+function safeUrl(u){u=String(u||"").trim();if(!u||/\s/.test(u))return"";if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return(/^https?:$/.test(x.protocol)&&x.hostname.indexOf(".")>0)?x.href:"";}catch(e){return"";}}
+function youTubeId(u){var m=String(u||"").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
+function linkHTML(u){
+  u=safeUrl(u);if(!u)return"";
+  var yt=youTubeId(u);
+  if(yt)return'<a class="yt-thumb" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/'+yt+'/hqdefault.jpg" alt="Video" loading="lazy" /><span>&#9654; Watch the video</span></a>';
+  var host="";try{host=new URL(u).hostname.replace(/^www\./,"");}catch(e){}
+  return'<a class="post-link" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">&#128279; '+esc(host||u)+'</a>';
+}
+
+// ---- photo addresses: the bucket is private, so each photo gets a signed address that lasts two days
+async function signPostPhotos(posts){
+  var paths=[];
+  (posts||[]).forEach(function(b){(b.photos||[]).forEach(function(ph){[ph.t,ph.p].forEach(function(x){if(x&&!photoUrls[x])paths.push(x);});});});
+  if(!paths.length)return;
+  var token=await getToken();if(!token)return;
+  for(var i=0;i<paths.length;i+=100){
+    var res=await fetch(SUPABASE_URL+"/storage/v1/object/sign/"+PHOTO_BUCKET,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({expiresIn:172800,paths:paths.slice(i,i+100)})});
+    if(!res.ok)continue;
+    var out=await res.json();
+    (out||[]).forEach(function(o){if(o&&o.signedURL&&!o.error)photoUrls[o.path]=SUPABASE_URL+"/storage/v1"+(o.signedURL.charAt(0)==="/"?"":"/")+o.signedURL;});
+  }
+}
+function thumbUrl(ph){return photoUrls[ph.t]||photoUrls[ph.p]||"";}
+function fullUrl(ph){return photoUrls[ph.p]||photoUrls[ph.t]||"";}
+
+function collageHTML(b){
+  var ph=b.photos||[],n=ph.length;if(!n)return"";
+  var show=ph.slice(0,4),cls="collage n"+Math.min(n,4);
+  return'<div class="'+cls+'">'+show.map(function(x,i){
+    var u=thumbUrl(x);
+    var more=(i===3&&n>4)?'<span class="more">+'+(n-4)+'</span>':'';
+    return'<button type="button" onclick="openLightbox('+b.id+','+i+')" aria-label="Open photo '+(i+1)+' of '+n+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" />':'')+more+'</button>';
+  }).join("")+'</div>';
+}
+
+function postPrayLabel(b){
+  var names=(postPrays[b.id]||[]).map(function(n){return n===myName?"You":esc(n);});
+  var n=names.length,bubble=n>0?'<span class="pray-count">'+n+'</span>':'';
+  var amen=b.kind==="scripture";
+  if(!n)return bubble+"&#x1F64F;&nbsp;"+(amen?"Amen":"Pray over this");
+  var who=n<=2?names.join(" &amp; "):names.slice(0,2).join(", ")+" &amp; "+(n-2)+" more";
+  return bubble+"&#x1F64F;&nbsp;"+who+(amen?" said Amen":" prayed over this");
+}
+function postBodyHTML(b,full){
+  var h="";
+  if(b.kind==="scripture"){
+    if(b.scripture_text)h+='<div class="sc-block"><div class="sc-verse"'+(full?' style="-webkit-line-clamp:unset;display:block"':'')+'>'+esc(b.scripture_text)+'</div><div class="sc-ref">'+esc(b.scripture_ref||"")+'</div></div>';
+    else if(b.scripture_ref)h+='<div class="sc-block"><div class="sc-ref big">'+esc(b.scripture_ref)+'</div></div>';
+  }
+  return h;
+}
+function postCardHTML(b){
+  var mine=canEditMan(b.man_name),k=POST_KINDS[b.kind]||POST_KINDS.share;
+  var cls="prayer-card is-post kind-"+b.kind+(b.highlighted?" is-highlighted":"")+((b.photos||[]).length?" has-photos":"")+(isEarlierPost(b)?" is-older":"");
+  var newBadge=isNewSinceLastVisit(b.created_at)?'<span class="badge badge-new">NEW</span>':"";
+  var cnt=(postComments[b.id]||[]).length;
+  var top=mine?'<div class="card-top-actions"><button class="edit-btn" onclick="openShare('+b.id+')" title="Edit">Edit</button><button class="delete-btn" onclick="deletePost('+b.id+')" title="Delete" aria-label="Delete">&#x2715;</button></div>':'';
+  var hl=mine?'<button class="hl-btn'+(b.highlighted?' on':'')+'" onclick="togglePostHighlight('+b.id+')" title="'+(b.highlighted?'Remove highlight':'Highlight for the brothers')+'">'+(b.highlighted?'&#9733; Highlighted':'&#9734; Highlight')+'</button>':'';
+  return'<div class="'+cls+'" id="bpost-'+b.id+'">'+
+    '<div class="pc-head"><div class="pc-avatar">'+esc(initialsOf(b.man_name))+'</div><div class="pc-who"><div class="pc-name">'+esc(b.man_name)+'</div><div class="pc-date">Shared '+shortStamp(b.created_at)+'</div></div>'+newBadge+top+'</div>'+
+    '<div class="prayer-card-badges">'+(b.highlighted?'<span class="badge badge-hl">&#9733; Highlighted</span>':'')+'<span class="badge badge-kind">'+k.icon+' '+k.label+'</span></div>'+
+    postBodyHTML(b,false)+
+    (b.body?'<div class="prayer-card-text">'+linkify(b.body)+'</div><button class="read-more" onclick="openPostComments('+b.id+')">Read more &rarr;</button>':'')+
+    linkHTML(b.link_url)+collageHTML(b)+
+    '<div class="card-actions">'+
+    '<button class="pray-btn'+(hasPrayedPost(b.id)?' tapped':'')+'" id="bpray-'+b.id+'" onclick="tapPostPray('+b.id+')">'+postPrayLabel(b)+'</button>'+
+    '<button class="reply-btn" onclick="openPostComments('+b.id+')">&#x1F4AC;&nbsp;'+(cnt>0?cnt+' comment'+(cnt!==1?'s':''):'Reply')+'</button>'+hl+
+    '</div></div>';
+}
+function visitorPostCardHTML(r){
+  var k=POST_KINDS[r.kind]||POST_KINDS.share;
+  var what=r.kind==="photos"?"shared "+(r.photo_count||0)+" photo"+(r.photo_count===1?"":"s"):r.kind==="scripture"?"shared a scripture":"shared something with the group";
+  return'<div class="prayer-card is-post kind-'+esc(r.kind)+'">'+
+    '<div class="pc-head"><div class="pc-avatar">'+esc((r.initials||"").replace(/\./g,""))+'</div><div class="pc-who"><div class="pc-name">'+esc(r.initials)+'</div><div class="pc-date">Shared '+shortStamp(r.created_at)+'</div></div></div>'+
+    '<div class="prayer-card-badges"><span class="badge badge-kind">'+k.icon+' '+k.label+'</span></div>'+
+    '<div class="vis-kind">'+esc(r.initials)+' '+what+'.</div><div class="vis-private">&#128274; Shared privately with the brothers</div>'+
+    '<div class="card-actions"><span class="vis-stat">&#x1F64F; '+(r.pray_count||0)+(r.kind==="scripture"?' amen':' praying')+'</span><span class="vis-stat">&#x1F4AC; '+(r.comment_count||0)+' comment'+(r.comment_count===1?'':'s')+'</span></div></div>';
+}
+
+function refreshPostCard(id){
+  var b=findPost(id);var el=document.getElementById("bpost-"+id);
+  if(!b||!el){refreshBoardSlide();return;}
+  var w=document.createElement("div");w.innerHTML=postCardHTML(b);el.replaceWith(w.firstChild);applyBoardView();
+}
+function showPost(id){
+  var el=document.getElementById("bpost-"+id);if(!el)return;
+  var earlier=document.getElementById("board-earlier");if(earlier&&earlier.contains(el))earlier.classList.add("open");
+  if(boardFilter==="prayers")setBoardFilter("all");
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+// ---- pray / amen
+async function tapPostPray(id){
+  var b=findPost(id);if(!b||!myName||hasPrayedPost(id))return;
+  (postPrays[id]=postPrays[id]||[]).push(myName);
+  ["bpray-","cpbpray-"].forEach(function(pre){var el=document.getElementById(pre+id);if(el){el.innerHTML=postPrayLabel(b);el.classList.add("tapped");}});
+  try{
+    await dbFetch("post_prays",{method:"POST",prefer:"return=minimal",body:JSON.stringify({post_id:id,man_name:myName})});
+    showSave(b.kind==="scripture"?"&#x1F64F; Amen":"&#x1F64F; Praying with "+esc(b.man_name));
+  }catch(e){console.error(e);}
+}
+
+// ---- highlight (up to 3 shared posts per brother; never changes the order)
+async function togglePostHighlight(id){
+  var b=findPost(id);if(!b)return;
+  var on=!b.highlighted;
+  if(on&&boardPosts.filter(function(x){return x.man_name===b.man_name&&x.highlighted;}).length>=MAX_POST_HL){
+    alert("You can highlight up to "+MAX_POST_HL+" shared posts. Remove a highlight from another one first.");return;
+  }
+  try{
+    await dbFetch("board_posts?id=eq."+id,{method:"PATCH",prefer:"return=minimal",body:JSON.stringify({highlighted:on,updated_at:new Date().toISOString()})});
+    b.highlighted=on;refreshBoardSlide();
+    showSave(on?"&#9733; Highlighted for the brothers":"Highlight removed");
+  }catch(e){alert(/up to 3/i.test(e.message)?"You can highlight up to 3 shared posts. Remove a highlight from another one first.":"Error: "+e.message);}
+}
+
+// ---- comments (same panel as prayers)
+function postCommentItemHTML(c,justNow){
+  var del=(isAdmin||c.man_name===myName)?'<button class="comment-del" onclick="deletePostComment('+c.id+','+c.post_id+')" title="Delete comment" aria-label="Delete comment">&#x2715;</button>':'';
+  return'<div class="comment-item'+(justNow?' comment-item-new':'')+'" data-pcid="'+c.id+'">'+del+'<div class="comment-author">'+esc(c.man_name)+'</div><div class="comment-text">'+esc(c.comment_text)+'</div><div class="comment-date">'+(justNow?'Just now':shortStamp(c.created_at))+'</div></div>';
+}
+function openPostComments(id){
+  var b=findPost(id);if(!b)return;
+  if(cpState)closeComments();
+  var k=POST_KINDS[b.kind]||POST_KINDS.share;
+  document.getElementById("cp-avatar").textContent=initialsOf(b.man_name);
+  document.getElementById("cp-name").textContent=b.man_name||"";
+  document.getElementById("cp-date").textContent="Shared "+shortStamp(b.created_at);
+  var list=(postComments[id]||[]).map(function(c){return postCommentItemHTML(c);}).join("");
+  var body=document.getElementById("cp-body");
+  body.innerHTML='<div class="prayer-card-badges">'+(b.highlighted?'<span class="badge badge-hl">&#9733; Highlighted</span>':'')+'<span class="badge badge-kind">'+k.icon+' '+k.label+'</span></div>'+
+    postBodyHTML(b,true)+(b.body?'<div class="cp-text">'+linkify(b.body)+'</div>':'')+linkHTML(b.link_url)+collageHTML(b)+
+    '<div class="cp-actions" style="margin-top:10px"><button class="pray-btn'+(hasPrayedPost(id)?' tapped':'')+'" id="cpbpray-'+id+'" onclick="tapPostPray('+id+')">'+postPrayLabel(b)+'</button></div>'+
+    '<div class="cp-label">&#x1F4AC; Comments</div>'+
+    (list?'':'<div class="cp-empty" id="cp-empty">No comments yet'+(myName&&b.man_name!==myName?' &mdash; be the first to respond.':'.')+'</div>')+
+    '<div class="comments-section open" id="bpcomm-'+id+'">'+list+
+    (myName?'<div class="add-comment-form"><textarea class="comment-input" id="bpcin-'+id+'" placeholder="Write a comment..." rows="2"></textarea><div class="add-comment-row"><span style="flex:1;font-size:12px;color:var(--muted)">Posting as '+esc(myName)+'</span><button class="comment-submit" onclick="postPostComment('+id+')">Send</button></div></div>':'')+
+    '</div>';
+  cpState={cardId:null,sec:null};
+  document.getElementById("cp-overlay").classList.add("open");
+  body.scrollTop=0;
+}
+async function postPostComment(id){
+  var input=document.getElementById("bpcin-"+id);if(!input||!myName)return;
+  var text=input.value.trim();if(!text)return;
+  var btn=input.parentNode.querySelector(".comment-submit");if(btn)btn.disabled=true;
+  try{
+    var r=await dbFetch("post_comments",{method:"POST",prefer:"return=representation",body:JSON.stringify({post_id:id,man_name:myName,comment_text:text})});
+    var nc=Array.isArray(r)?r[0]:r;
+    (postComments[id]=postComments[id]||[]).push(nc);
+    var sec=document.getElementById("bpcomm-"+id),form=sec&&sec.querySelector(".add-comment-form");
+    if(sec){var w=document.createElement("div");w.innerHTML=postCommentItemHTML(nc,true);sec.insertBefore(w.firstChild,form);}
+    var empty=document.getElementById("cp-empty");if(empty)empty.remove();
+    input.value="";if(btn)btn.disabled=false;
+    refreshPostCard(id);adminRefreshActivity();showSave("&#10003; Comment sent");
+  }catch(e){if(btn)btn.disabled=false;alert("Couldn’t send: "+e.message);}
+}
+async function deletePostComment(cid,pid){
+  if(!confirm("Delete this comment?"))return;
+  try{
+    await dbFetch("post_comments?id=eq."+cid,{method:"DELETE",prefer:"return=minimal"});
+    postComments[pid]=(postComments[pid]||[]).filter(function(c){return c.id!==cid;});
+    document.querySelectorAll('[data-pcid="'+cid+'"]').forEach(function(el){el.remove();});
+    refreshPostCard(pid);adminRefreshActivity();showSave("&#x1F5D1; Comment removed");
+  }catch(e){alert("Error: "+e.message);}
+}
+
+// ---- delete a post (and its photos)
+async function removePhotoFiles(paths){
+  paths=(paths||[]).filter(Boolean);if(!paths.length)return;
+  try{
+    var token=await getToken();
+    await fetch(SUPABASE_URL+"/storage/v1/object/"+PHOTO_BUCKET,{method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({prefixes:paths})});
+  }catch(e){console.error(e);}
+}
+function photoPaths(list){var out=[];(list||[]).forEach(function(ph){if(ph.p)out.push(ph.p);if(ph.t)out.push(ph.t);});return out;}
+async function deletePost(id){
+  var b=findPost(id);if(!b)return;
+  var n=(b.photos||[]).length;
+  if(!confirm("Delete this post"+(n?" and its "+n+" photo"+(n===1?"":"s"):"")+"? This can’t be undone."))return;
+  try{
+    await dbFetch("board_posts?id=eq."+id,{method:"DELETE",prefer:"return=minimal"});
+    boardPosts=boardPosts.filter(function(x){return x.id!==id;});delete postComments[id];delete postPrays[id];
+    if(cpState)closeComments();
+    refreshBoardSlide();adminRefreshActivity();showSave("&#x1F5D1; Post removed");
+    removePhotoFiles(photoPaths(b.photos));
+  }catch(e){alert("Error: "+e.message);}
+}
+
+// ---- photo viewer
+var lb={post:null,i:0,x0:null};
+function openLightbox(id,i){
+  var b=findPost(id);if(!b||!(b.photos||[]).length)return;
+  lb.post=b;lb.i=i||0;renderLightbox();
+  document.getElementById("lightbox").classList.add("open");
+}
+function renderLightbox(){
+  var ph=lb.post.photos,n=ph.length,cur=ph[lb.i];
+  var img=document.getElementById("lb-img");img.src=fullUrl(cur)||"";
+  document.getElementById("lb-count").textContent=n>1?"Photo "+(lb.i+1)+" of "+n:"";
+  document.getElementById("lb-cap").textContent=lb.post.man_name+" · "+shortStamp(lb.post.created_at).replace(/&nbsp;/g," ");
+  document.getElementById("lb-prev").style.display=lb.i>0?"":"none";
+  document.getElementById("lb-next").style.display=lb.i<n-1?"":"none";
+  if(ph[lb.i+1]){var pre=new Image();pre.src=fullUrl(ph[lb.i+1]);}
+}
+function lbStep(d){if(!lb.post)return;var n=lb.post.photos.length;var j=lb.i+d;if(j<0||j>=n)return;lb.i=j;renderLightbox();}
+function closeLightbox(){document.getElementById("lightbox").classList.remove("open");document.getElementById("lb-img").src="";lb.post=null;}
+(function(){
+  var st=document.getElementById("lb-stage");
+  st.addEventListener("touchstart",function(e){lb.x0=e.touches[0].clientX;},{passive:true});
+  st.addEventListener("touchend",function(e){if(lb.x0===null)return;var dx=e.changedTouches[0].clientX-lb.x0;lb.x0=null;if(Math.abs(dx)>45)lbStep(dx<0?1:-1);},{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(!document.getElementById("lightbox").classList.contains("open"))return;
+    if(e.key==="ArrowRight")lbStep(1);else if(e.key==="ArrowLeft")lbStep(-1);else if(e.key==="Escape")closeLightbox();
+  });
+})();
+
+// ---- share form
+var shareState=null;
+var SHARE_BODY_LABEL={photos:"Say something about them (optional)",scripture:"Your thoughts on it",share:"What would you like to share?"};
+function openShare(editId){
+  if(!myName)return;
+  var b=editId?findPost(editId):null;
+  shareState={editId:b?b.id:null,man:b?b.man_name:myName,kind:b?b.kind:"photos",keep:b?(b.photos||[]).slice():[],removed:[],add:[],busy:false};
+  document.getElementById("sh-title").textContent=b?"Edit your post":"Share with the brothers";
+  document.getElementById("sh-ref").value=b?(b.scripture_ref||""):"";
+  document.getElementById("sh-verse").value=b?(b.scripture_text||""):"";
+  document.getElementById("sh-body").value=b?(b.body||""):"";
+  document.getElementById("sh-link").value=b?(b.link_url||""):"";
+  document.getElementById("sh-status").textContent="";
+  var sv=document.getElementById("sh-save");sv.disabled=false;sv.textContent=b?"Save changes":"Share it";
+  setShareKind(shareState.kind);renderSharePhotos();
+  document.getElementById("share-overlay").classList.add("open");
+}
+function closeShare(){
+  if(shareState&&shareState.busy)return;
+  if(shareState)shareState.add.forEach(function(a){if(a.preview)URL.revokeObjectURL(a.preview);});
+  shareState=null;document.getElementById("share-overlay").classList.remove("open");
+}
+function setShareKind(k){
+  if(!shareState)return;shareState.kind=k;
+  document.querySelectorAll(".kind-btn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-kind")===k);});
+  document.getElementById("sh-sc").style.display=k==="scripture"?"":"none";
+  document.getElementById("sh-body-label").textContent=SHARE_BODY_LABEL[k];
+  document.getElementById("sh-body").placeholder=k==="scripture"?"Why it spoke to you, or how the brothers can pray over it":k==="photos"?"Where, who, what you’re thankful for…":"Something that blessed you, a thought, an encouragement…";
+  document.getElementById("sh-ph-label").textContent=k==="photos"?"Photos":"Photos (optional)";
+}
+function shareCount(){return shareState?shareState.keep.length+shareState.add.length:0;}
+function renderSharePhotos(){
+  var g=document.getElementById("sh-ph-grid"),n=shareCount();
+  var h=shareState.keep.map(function(ph,i){return'<div class="ph-tile"><img src="'+esc(thumbUrl(ph))+'" alt="" /><button type="button" onclick="removeSharePhoto(\'k\','+i+')" aria-label="Remove photo">&#x2715;</button></div>';}).join("")+
+    shareState.add.map(function(a,i){return'<div class="ph-tile"><img src="'+esc(a.preview)+'" alt="" /><button type="button" onclick="removeSharePhoto(\'a\','+i+')" aria-label="Remove photo">&#x2715;</button></div>';}).join("");
+  g.innerHTML=h;
+  document.getElementById("sh-ph-hint").textContent=n?n+" of "+MAX_PHOTOS+" photos":"Up to "+MAX_PHOTOS+" photos in one post.";
+  var btn=document.getElementById("sh-ph-btn");btn.style.display=n>=MAX_PHOTOS?"none":"";btn.innerHTML=n?"&#43; Add more photos":"&#43; Add photos";
+}
+function addSharePhotos(files){
+  if(!shareState||!files)return;
+  var room=MAX_PHOTOS-shareCount(),list=Array.prototype.slice.call(files).filter(function(f){return/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name);});
+  if(list.length>room){alert("Up to "+MAX_PHOTOS+" photos per post — the first "+room+" were added.");list=list.slice(0,room);}
+  list.forEach(function(f){shareState.add.push({file:f,preview:URL.createObjectURL(f)});});
+  document.getElementById("sh-status").textContent="";
+  renderSharePhotos();
+}
+function removeSharePhoto(which,i){
+  if(!shareState||shareState.busy)return;
+  if(which==="k"){shareState.removed.push(shareState.keep[i]);shareState.keep.splice(i,1);}
+  else{var a=shareState.add.splice(i,1)[0];if(a&&a.preview)URL.revokeObjectURL(a.preview);}
+  renderSharePhotos();
+}
+// Shrink a phone photo before upload. Drawing it onto a canvas also drops the hidden GPS location.
+function loadImage(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){resolve({img:img,url:url});};
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("“"+file.name+"” couldn’t be opened. Try saving it as a JPEG photo first."));};
+    img.src=url;
+  });
+}
+function drawScaled(img,max,quality){
+  var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+  var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+  var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+  return new Promise(function(resolve,reject){c.toBlob(function(b){b?resolve({blob:b,w:c.width,h:c.height}):reject(new Error("Couldn’t prepare a photo."));},"image/jpeg",quality);});
+}
+function rid(){return(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);}
+async function uploadBlob(path,blob){
+  var token=await getToken();
+  var res=await fetch(SUPABASE_URL+"/storage/v1/object/"+PHOTO_BUCKET+"/"+path,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token,"Content-Type":"image/jpeg","x-upsert":"false","cache-control":"31536000"},body:blob});
+  if(!res.ok){var t=await res.text();var m=t;try{m=JSON.parse(t).message||t;}catch(x){}throw new Error("Photo upload failed: "+m);}
+}
+async function saveShare(){
+  if(!shareState||shareState.busy)return;
+  var st=document.getElementById("sh-status"),btn=document.getElementById("sh-save");
+  var k=shareState.kind,body=document.getElementById("sh-body").value.trim();
+  var ref=document.getElementById("sh-ref").value.trim(),verse=document.getElementById("sh-verse").value.trim();
+  var rawLink=document.getElementById("sh-link").value.trim(),link=rawLink?safeUrl(rawLink):"";
+  if(rawLink&&!link){st.textContent="That link doesn’t look right. It should start with https://";return;}
+  if(k==="photos"&&!shareCount()){st.textContent="Add at least one photo.";return;}
+  if(k==="scripture"&&!ref){st.textContent="Add the scripture reference, e.g. Proverbs 27:17.";return;}
+  if(k==="share"&&!body&&!link&&!shareCount()){st.textContent="Write something to share first.";return;}
+  shareState.busy=true;btn.disabled=true;
+  var uploaded=[];
+  try{
+    var session_uid=session&&session.user_id;if(!session_uid)throw new Error("Please sign in again.");
+    var newPhotos=[];
+    for(var i=0;i<shareState.add.length;i++){
+      st.textContent="Preparing photo "+(i+1)+" of "+shareState.add.length+"…";
+      var li=await loadImage(shareState.add[i].file);
+      var full=await drawScaled(li.img,1600,0.82),thumb=await drawScaled(li.img,640,0.78);
+      URL.revokeObjectURL(li.url);
+      var base=session_uid+"/"+rid();
+      st.textContent="Uploading photo "+(i+1)+" of "+shareState.add.length+"…";
+      await uploadBlob(base+".jpg",full.blob);uploaded.push(base+".jpg");
+      await uploadBlob(base+"-t.jpg",thumb.blob);uploaded.push(base+"-t.jpg");
+      newPhotos.push({p:base+".jpg",t:base+"-t.jpg",w:full.w,h:full.h});
+    }
+    st.textContent="Saving…";
+    var row={kind:k,body:body||null,link_url:link||null,scripture_ref:k==="scripture"?ref:null,scripture_text:k==="scripture"?(verse||null):null,photos:shareState.keep.concat(newPhotos)};
+    var saved;
+    if(shareState.editId){
+      row.updated_at=new Date().toISOString();
+      var r=await dbFetch("board_posts?id=eq."+shareState.editId,{method:"PATCH",prefer:"return=representation",body:JSON.stringify(row)});
+      saved=normPost(Array.isArray(r)?r[0]:r);
+      boardPosts=boardPosts.map(function(x){return x.id===saved.id?saved:x;});
+      removePhotoFiles(photoPaths(shareState.removed));
+    }else{
+      row.man_name=myName;
+      var r2=await dbFetch("board_posts",{method:"POST",prefer:"return=representation",body:JSON.stringify(row)});
+      saved=normPost(Array.isArray(r2)?r2[0]:r2);
+      boardPosts.unshift(saved);
+    }
+    await signPostPhotos([saved]).catch(function(){});
+    var wasEdit=!!shareState.editId;
+    shareState.busy=false;closeShare();
+    if(!wasEdit&&boardFilter==="prayers")boardFilter="all";
+    refreshBoardSlide();adminRefreshActivity();
+    if(currentSlide!==1)goTo(1);
+    showSave(wasEdit?"&#10003; Post updated":"&#128588; Shared with the brothers");
+  }catch(e){
+    console.error(e);
+    if(uploaded.length)removePhotoFiles(uploaded);
+    st.textContent=e.message||"Something went wrong. Try again.";
+    shareState.busy=false;btn.disabled=false;
+  }
+}
+
 start();
 
 // ===== COMMENTS PANEL & CARD OVERFLOW (v3) =====
@@ -2697,6 +3229,7 @@ function findPrayer(id){
 }
 function openComments(el){
   var card=el.closest(".prayer-card");if(!card)return;
+  if(card.classList.contains("is-post")){openPostComments(parseInt(card.id.replace("bpost-",""),10));return;}
   var id=parseInt(card.id.replace(/^[sp]card-/,""),10);
   var p=findPrayer(id);if(!p)return;
   if(cpState)closeComments();

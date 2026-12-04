@@ -1,0 +1,5 @@
+-- Shared posts on the Board (photos, scripture, anything else). Applied to the live project on 2026-12-04.
+-- Tables: board_posts, post_comments, post_prays. Private storage bucket: board-photos (brothers only).
+-- Rules: brothers post/edit/delete only their own (admin any); up to 3 highlighted shared posts per brother;
+-- visitors get only initials, kind, dates and counts via visitor_posts().
+-- See the Supabase migration "board_shared_posts" for the exact SQL.
