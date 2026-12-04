@@ -695,6 +695,11 @@ html{-webkit-text-size-adjust:100%}
 .ph-tile img{width:100%;height:100%;object-fit:cover}
 .ph-tile button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:15px;cursor:pointer}
 .vis-kind{font-size:15px;color:#43376E;margin:4px 0 2px}
+/* Bottom bar stays usable above every panel; panels stop just above it */
+#tab-bar{z-index:200}
+.overlay:not(.admin-page){background:#0D1B2A}
+.overlay:not(.admin-page),.cp-overlay{bottom:var(--tabbar-h,64px)}
+body.evening-on .overlay,body.evening-on .cp-overlay{bottom:0}
 /* ========================== END v4 ========================== */
 </style>
 </head>
@@ -718,23 +723,23 @@ html{-webkit-text-size-adjust:100%}
     <button class="arrow-btn" id="btn-next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
   <div id="tab-bar">
-    <button class="tab-btn" id="tab-board" onclick="goTo(1)" aria-label="The Board">
+    <button class="tab-btn" id="tab-board" onclick="tabNav('board')" aria-label="The Board">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       <span>Board</span>
     </button>
-    <button class="tab-btn" id="tab-weekly" onclick="goTo(0)" aria-label="This Week">
+    <button class="tab-btn" id="tab-weekly" onclick="tabNav('week')" aria-label="This Week">
       <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
       <span>This Week</span>
     </button>
-    <button class="tab-btn" id="tab-testimony" onclick="goTo(2)" aria-label="Testimonies">
+    <button class="tab-btn" id="tab-testimony" onclick="tabNav('testimony')" aria-label="Testimonies">
       <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       <span>Testimonies</span>
     </button>
-    <button class="tab-btn" id="tab-directory" onclick="showDirectoryOverlay()" aria-label="Brothers Directory">
+    <button class="tab-btn" id="tab-directory" onclick="tabNav('brothers')" aria-label="Brothers Directory">
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
       <span>Brothers</span>
     </button>
-    <button class="tab-btn" id="tab-mypage" onclick="goToMyPage()" aria-label="My Page">
+    <button class="tab-btn" id="tab-mypage" onclick="tabNav('mypage')" aria-label="My Page">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       <span>My Page</span>
     </button>
@@ -1396,7 +1401,7 @@ function startUI(){
   hideLoading();
   applyIdentity();
   if(isAdmin&&!document.getElementById("tab-admin")){
-    var tb=document.createElement("button");tb.className="tab-btn";tb.id="tab-admin";tb.setAttribute("aria-label","Admin");tb.onclick=function(){openAdmin();};
+    var tb=document.createElement("button");tb.className="tab-btn";tb.id="tab-admin";tb.setAttribute("aria-label","Admin");tb.onclick=function(){tabNav("admin");};
     tb.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span>';
     document.getElementById("tab-bar").appendChild(tb);
   }
@@ -3216,6 +3221,45 @@ async function saveShare(){
     shareState.busy=false;btn.disabled=false;
   }
 }
+
+// ---- BOTTOM BAR: every tab works from anywhere. It closes whatever panel is open first,
+// asking before throwing away anything the brother has typed.
+var PANEL_CLOSERS={"add-overlay":"closeAddPrayer","profile-overlay":"closeProfile","editprayer-overlay":"closeEditPrayer","directory-overlay":"closeDirectory","addbrother-overlay":"closeAddBrother","gather-edit-overlay":"closeGatherEdit","setup-overlay":"closeSetupLogin","answered-overlay":"closeAnswered","testimony-overlay":"closeTestimony","share-overlay":"closeShare"};
+function closeOpenPanels(){
+  if(shareState&&shareState.busy){alert("Please wait a moment \u2014 your photos are still uploading.");return false;}
+  var open=Array.prototype.slice.call(document.querySelectorAll(".overlay.open")).filter(function(o){return o.id!=="admin-overlay";});
+  var draft=Array.prototype.some.call(document.querySelectorAll("#cp-body .comment-input"),function(t){return t.value.trim();});
+  var dirty=draft||open.some(function(o){return o.dataset.dirty==="1";});
+  if(dirty&&!confirm("Leave without saving what you\u2019ve typed?"))return false;
+  if(document.getElementById("lightbox").classList.contains("open"))closeLightbox();
+  if(cpState)closeComments();
+  open.reverse().forEach(function(o){
+    var fn=window[PANEL_CLOSERS[o.id]];
+    try{if(typeof fn==="function")fn();}catch(e){console.error(e);}
+    o.classList.remove("open");
+  });
+  if(document.getElementById("confirm-dialog").classList.contains("open"))closeConfirm();
+  return true;
+}
+function tabNav(where){
+  if(!closeOpenPanels())return;
+  if(where==="board")goTo(1);
+  else if(where==="week")goTo(0);
+  else if(where==="testimony")goTo(2);
+  else if(where==="brothers")showDirectoryOverlay();
+  else if(where==="mypage")goToMyPage();
+  else if(where==="admin")openAdmin();
+}
+(function(){
+  function mark(e){var o=e.target&&e.target.closest&&e.target.closest(".overlay");if(o&&o.id!=="admin-overlay"&&o.id!=="directory-overlay")o.dataset.dirty="1";}
+  document.addEventListener("input",mark,true);document.addEventListener("change",mark,true);
+  if(window.MutationObserver)document.querySelectorAll(".overlay").forEach(function(o){
+    new MutationObserver(function(){if(!o.classList.contains("open"))delete o.dataset.dirty;}).observe(o,{attributes:true,attributeFilter:["class"]});
+  });
+  // Panels end just above the bottom bar, whatever its height on this phone
+  function sizeBar(){var b=document.getElementById("tab-bar");if(b&&b.offsetHeight)document.documentElement.style.setProperty("--tabbar-h",b.offsetHeight+"px");}
+  window.addEventListener("resize",sizeBar);window.addEventListener("load",sizeBar);setTimeout(sizeBar,0);setTimeout(sizeBar,1500);
+})();
 
 start();
 
